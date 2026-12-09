@@ -1,0 +1,206 @@
+<title>Bảng giá FPT 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#f37021; --orange-d:#d85e14;
+    --green:#2fa84f; --green-d:#23863e;
+    --navy:#0a2540; --navy-2:#13335a;
+    --ink:#1b2430; --soft:#5b6775; --faint:#8793a1;
+    --line:#e7e9ec; --cream:#fff8f1;
+    --paper:#ffffff; --bg:#eceff3;
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --bg:#0e1420; }}
+  :root[data-theme="dark"]{ --bg:#0e1420; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding:18px}
+  .sheet{width:min(820px,100%);margin:0 auto;background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px -20px rgba(10,37,64,.4)}
+
+  /* top bar */
+  .topbar{background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;padding:22px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{width:46px;height:46px;border-radius:12px;background:var(--orange);display:grid;place-items:center;flex:0 0 auto}
+  .logo svg{width:28px;height:28px}
+  .brandname{font-weight:900;font-size:1.15rem;letter-spacing:.2px;line-height:1.1}
+  .brandname small{display:block;font-weight:600;font-size:.7rem;letter-spacing:.18em;color:#9fc2ec;text-transform:uppercase;margin-top:3px}
+  .hot{margin-left:auto;text-align:right}
+  .hot .lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc2ec}
+  .hot .num{font-weight:900;font-size:1.35rem;color:#fff}
+
+  /* title */
+  .titleband{padding:22px 26px 6px;text-align:center}
+  .kick{display:inline-block;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);background:var(--cream);border:1px solid #f6d7bd;padding:5px 13px;border-radius:999px}
+  h1{margin:12px 0 4px;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;color:var(--navy);letter-spacing:-.01em}
+  .sub{color:var(--soft);font-size:.9rem}
+  .area{margin-top:8px;font-size:.84rem;color:var(--ink);font-weight:600}
+  .area b{color:var(--green)}
+
+  /* promo */
+  .promo{margin:18px 26px 0;background:var(--cream);border:1px dashed var(--orange);border-radius:14px;padding:16px 18px}
+  .promo h2{margin:0 0 10px;font-size:1rem;font-weight:800;color:var(--orange-d);display:flex;align-items:center;gap:8px}
+  .promo ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+  .promo li{font-size:.86rem;display:flex;gap:8px;align-items:flex-start}
+  .promo li b{color:var(--navy)}
+  .promo li::before{content:"🎁";flex:0 0 auto}
+
+  /* code */
+  .codebox{margin:14px 26px 0;display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;flex-wrap:wrap}
+  .codebox .c-l{font-size:.78rem;color:#9fc2ec;line-height:1.3}
+  .codebox .code{margin-left:auto;font-weight:900;font-size:1.3rem;letter-spacing:.14em;color:#ffd9a8;background:rgba(243,112,33,.18);border:1px dashed var(--orange);padding:7px 15px;border-radius:10px}
+
+  /* price groups */
+  .groups{padding:22px 26px 4px}
+  .grp{margin-bottom:18px}
+  .grp-h{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;color:#fff;background:var(--navy);padding:9px 14px;border-radius:10px 10px 0 0}
+  .grp-h .ic{width:20px;height:20px}
+  .grp.g-combo .grp-h{background:var(--green-d)}
+  .grp.g-wifi7 .grp-h{background:var(--orange-d)}
+  .grp.g-biz .grp-h{background:#5a3e8c}
+  table{width:100%;border-collapse:collapse;background:#fff}
+  tr{border:1px solid var(--line)}
+  td{padding:9px 14px;font-size:.88rem;vertical-align:middle}
+  td.name{font-weight:800;color:var(--navy);white-space:nowrap}
+  td.spec{color:var(--soft);font-size:.82rem}
+  td.price{text-align:right;font-weight:900;color:var(--orange-d);white-space:nowrap}
+  td.price small{color:var(--faint);font-weight:600;font-size:.72rem}
+  tr.hot{background:var(--cream)}
+  .pop{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--green);padding:2px 7px;border-radius:999px;margin-left:7px;vertical-align:middle}
+  .cam{margin:4px 26px 0;font-size:.86rem;color:var(--ink)}
+  .cam b{color:var(--orange-d)}
+
+  /* steps */
+  .steps{padding:18px 26px 4px}
+  .steps h2{font-size:1rem;font-weight:800;color:var(--navy);margin:0 0 10px}
+  .stepflow{display:flex;gap:8px;flex-wrap:wrap}
+  .st{flex:1 1 120px;background:#f5f7f9;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .st .n{font-weight:900;color:var(--orange);font-size:.8rem}
+  .st b{display:block;font-size:.84rem;margin:2px 0}
+  .st span{font-size:.76rem;color:var(--soft)}
+
+  /* cta */
+  .cta{margin:18px 26px 0;background:linear-gradient(120deg,var(--orange),var(--orange-d));color:#fff;border-radius:16px;padding:20px 22px;text-align:center}
+  .cta h2{margin:0 0 4px;font-size:1.2rem;font-weight:900}
+  .cta p{margin:0 0 14px;font-size:.88rem;color:#fff2e6}
+  .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{font-weight:800;font-size:.95rem;text-decoration:none;padding:12px 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+  .btn-call{background:#fff;color:var(--orange-d)}
+  .btn-zalo{background:#0068ff;color:#fff}
+
+  .foot{padding:16px 26px 24px;color:var(--faint);font-size:.74rem;text-align:center;line-height:1.5}
+
+  .printbar{width:min(820px,100%);margin:0 auto 12px;display:flex;justify-content:flex-end}
+  .printbtn{font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--navy);padding:8px 15px;border-radius:999px}
+
+  @media(max-width:560px){
+    .promo ul{grid-template-columns:1fr}
+    td.spec{display:none}
+    .hot{margin-left:0;text-align:left;width:100%}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .sheet{box-shadow:none;border-radius:0;width:100%}
+    .printbar{display:none}
+  }
+</style>
+
+<div class="printbar"><button class="printbtn" onclick="window.print()">🖨️ In / Lưu PDF</button></div>
+
+<div class="sheet">
+
+  <div class="topbar">
+    <div class="logo"><svg viewBox="0 0 64 64"><path d="M14 27a26 26 0 0 1 36 0M20 34a17 17 0 0 1 24 0M26 41a8 8 0 0 1 12 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="48" r="4" fill="#fff"/></svg></div>
+    <div class="brandname">Lắp Mạng FPT Tây Nguyên<small>Tư vấn & đăng ký lắp đặt</small></div>
+    <div class="hot"><div class="lbl">Hotline / Zalo</div><div class="num">0988.678.194</div></div>
+  </div>
+
+  <div class="titleband">
+    <span class="kick">Bảng giá & ưu đãi · Cập nhật 12/2026</span>
+    <h1>BẢNG GIÁ INTERNET FPT 2026</h1>
+    <p class="sub">Internet cáp quang WiFi 6 / WiFi 7 · Truyền hình FPT Play · Camera AI</p>
+    <p class="area">Khu vực: <b>Gia Lai · Đắk Lắk · Kon Tum · Lâm Đồng</b> — Lắp đặt 24–48h</p>
+  </div>
+
+  <div class="promo">
+    <h2>⚡ Ưu đãi lắp mới trong tháng</h2>
+    <ul>
+      <li><b>Tặng Camera + 12 tháng Cloud</b> khi đăng ký mới Internet</li>
+      <li><b>Modem WiFi 6 miễn phí</b> (các gói tiêu chuẩn)</li>
+      <li><b>Trả trước 6–12 tháng</b> → tặng thêm cước & phí lắp</li>
+      <li><b>Voucher 50.000đ</b> cho khách thanh toán theo tháng</li>
+    </ul>
+  </div>
+
+  <div class="codebox">
+    <div class="c-l">Mã ưu đãi riêng của bạn — đọc mã này<br>khi nhân viên gọi lại để nhận quà:</div>
+    <div class="code">TAYNGUYEN2026</div>
+  </div>
+
+  <div class="groups">
+
+    <div class="grp">
+      <div class="grp-h">🌐 Internet WiFi 6 — gia đình</div>
+      <table>
+        <tr><td class="name">GIGA</td><td class="spec">300 Mbps / 300</td><td class="price">195.000đ<small>/tháng</small></td></tr>
+        <tr class="hot"><td class="name">SKY<span class="pop">PHỔ BIẾN</span></td><td class="spec">1 Gbps tải / 300 Mbps</td><td class="price">195.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">SKY F1</td><td class="spec">1 Gbps + bộ phát phụ</td><td class="price">210.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">META</td><td class="spec">1 Gbps / 1 Gbps</td><td class="price">295.000đ<small>/tháng</small></td></tr>
+      </table>
+    </div>
+
+    <div class="grp g-combo">
+      <div class="grp-h">📺 Combo Internet + Truyền hình FPT Play</div>
+      <table>
+        <tr><td class="name">Combo GIGA</td><td class="spec">300 Mbps + FPT Play</td><td class="price">220.000đ<small>/tháng</small></td></tr>
+        <tr class="hot"><td class="name">Combo SKY<span class="pop">PHỔ BIẾN</span></td><td class="spec">1 Gbps + FPT Play</td><td class="price">239.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">Combo META</td><td class="spec">1 Gbps/1 Gbps + FPT Play</td><td class="price">339.000đ<small>/tháng</small></td></tr>
+      </table>
+    </div>
+
+    <div class="grp g-wifi7">
+      <div class="grp-h">🚀 WiFi 7 — tốc độ cao mới nhất</div>
+      <table>
+        <tr class="hot"><td class="name">SpeedX1<span class="pop">MỚI</span></td><td class="spec">1 Gbps / 1 Gbps · WiFi 7</td><td class="price">350.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">SpeedX1 F1</td><td class="spec">1 Gbps + bộ phát WiFi 7</td><td class="price">380.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">SpeedX2</td><td class="spec">2 Gbps / 2 Gbps</td><td class="price">999.000đ<small>/tháng</small></td></tr>
+      </table>
+    </div>
+
+    <div class="grp g-biz">
+      <div class="grp-h">🏢 Doanh nghiệp · Quán café · Khách sạn</div>
+      <table>
+        <tr><td class="name">Super 300</td><td class="spec">300 Mbps · IP tĩnh</td><td class="price">450.000đ<small>/tháng</small></td></tr>
+        <tr class="hot"><td class="name">Lux 500<span class="pop">QUÁN CAFÉ</span></td><td class="spec">500 Mbps · ping thấp</td><td class="price">800.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">Lux 800</td><td class="spec">800 Mbps · đông khách</td><td class="price">1.000.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">Super 500</td><td class="spec">500 Mbps · IP tĩnh</td><td class="price">1.400.000đ<small>/tháng</small></td></tr>
+        <tr><td class="name">Super 800</td><td class="spec">800 Mbps · tòa nhà</td><td class="price">3.400.000đ<small>/tháng</small></td></tr>
+      </table>
+    </div>
+
+    <p class="cam">📹 <b>Camera AI FPT</b> từ <b>500.000đ</b> — cảnh báo thông minh, xem trên điện thoại, lưu Cloud.</p>
+  </div>
+
+  <div class="steps">
+    <h2>Quy trình lắp — 24–48h</h2>
+    <div class="stepflow">
+      <div class="st"><div class="n">1</div><b>Đăng ký</b><span>Để lại SĐT / gọi hotline</span></div>
+      <div class="st"><div class="n">2</div><b>Tư vấn</b><span>Nhân viên gọi lại, chọn gói</span></div>
+      <div class="st"><div class="n">3</div><b>Ký hợp đồng</b><span>Tại nhà, chỉ cần CCCD</span></div>
+      <div class="st"><div class="n">4</div><b>Lắp đặt</b><span>Kỹ thuật thi công 24–48h</span></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>Đăng ký hôm nay — nhận đủ ưu đãi</h2>
+    <p>Để lại số điện thoại, nhân viên gọi lại tư vấn miễn phí. Nhớ đọc mã <b>TAYNGUYEN2026</b>.</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:0988678194">📞 Gọi 0988.678.194</a>
+      <a class="btn btn-zalo" href="https://zalo.me/0988678194">💬 Nhắn Zalo</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    Giá tham khảo/tháng khu vực tỉnh, cập nhật tháng 12/2026. Giá & ưu đãi có thể thay đổi theo địa chỉ lắp đặt và chương trình từng thời điểm — gọi 0988.678.194 để được báo giá chính xác.<br>
+    Lắp Mạng FPT Tây Nguyên · fpttaynguyen.com · Hotline/Zalo 0988.678.194
+  </div>
+
+</div>

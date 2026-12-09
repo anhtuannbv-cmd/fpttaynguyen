@@ -521,7 +521,7 @@
 <section class="regsec" id="dangky">
   <div class="wrap">
     <h2 class="sec-title">Đăng Ký Tư Vấn Miễn Phí</h2>
-    <p class="sec-sub">Để lại thông tin, nhân viên sẽ gọi lại tư vấn và báo giá cho quý khách</p>
+    <p class="sec-sub">Để lại SĐT – nhận ngay <b>Bảng giá &amp; ưu đãi FPT 2026</b>; nhân viên gọi lại tư vấn miễn phí</p>
     <div class="form-card" id="formCard">
       <form id="regForm" novalidate>
         <div class="form-row">
@@ -657,7 +657,7 @@
 
   function showResult(ok, name){
     var html = ok
-      ? '<div class="result"><div class="big-ic">✅</div><h3>Cảm ơn ' + escapeHtml(name) + '!</h3><p>Đã nhận đăng ký. Nhân viên sẽ gọi lại cho quý khách trong thời gian sớm nhất.</p><div class="cta-row"><a class="btn btn-orange" href="tel:' + HOTLINE + '">📞 Cần gấp? Gọi ngay</a></div></div>'
+      ? '<div class="result"><div class="big-ic">✅</div><h3>Cảm ơn ' + escapeHtml(name) + '!</h3><p>Đã nhận đăng ký. Nhân viên sẽ gọi lại tư vấn và báo giá. Trong lúc chờ, xem ngay bảng giá và ưu đãi 2026:</p><div class="cta-row"><a class="btn btn-orange" href="/bang-gia-2026.html" target="_blank" rel="noopener">📄 Xem bảng giá 2026</a><a class="btn btn-ghost" href="tel:' + HOTLINE + '">📞 Cần gấp? Gọi ngay</a></div></div>'
       : '<div class="result"><div class="big-ic">📞</div><h3>Gọi hoặc nhắn Zalo để được tư vấn ngay</h3><p>Hiện chưa gửi được form. Quý khách vui lòng gọi hoặc nhắn Zalo số <b>0988.678.194</b>, chúng tôi phản hồi ngay.</p><div class="cta-row"><a class="btn btn-orange" href="tel:' + HOTLINE + '">📞 Gọi 0988.678.194</a><a class="btn btn-ghost" href="https://zalo.me/' + HOTLINE + '" target="_blank" rel="noopener">💬 Nhắn Zalo</a></div></div>';
     card.innerHTML = html;
     card.scrollIntoView({behavior:'smooth', block:'center'});
