@@ -538,6 +538,8 @@
         </div>
         <label for="faddr">Địa chỉ lắp đặt</label>
         <input type="text" id="faddr" name="address" placeholder="Số nhà, đường, xã/phường, tỉnh" autocomplete="street-address">
+        <label for="femail">Email (để nhận bảng giá & ưu đãi qua email)</label>
+        <input type="email" id="femail" name="email" placeholder="ban@gmail.com" autocomplete="email">
         <label for="fplan">Gói cước quan tâm</label>
         <select id="fplan" name="plan">
           <option>Chưa rõ – cần tư vấn</option>
@@ -686,6 +688,7 @@
     var data = new URLSearchParams({
       name: name, phone: phone,
       address: $('faddr').value.trim(),
+      email: $('femail').value.trim(),
       plan: $('fplan').value,
       note: $('fnote').value.trim(),
       page: location.href
