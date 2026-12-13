@@ -746,5 +746,59 @@
   if(mini) mini.addEventListener('click', function(){ mini.style.display='none'; if(bar) bar.style.display='block'; });
 })();
 </script>
+
+<!-- Popup giữ chân khách khi chuẩn bị rời trang (exit-intent) -->
+<div id="exitPopup" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(10,20,40,.55);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 24px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);font-family:inherit;">
+    <button id="exitClose" aria-label="Đóng" style="position:absolute;top:10px;right:14px;background:none;border:0;font-size:26px;line-height:1;color:#5b6472;cursor:pointer;">&times;</button>
+    <div style="font-size:34px;margin-bottom:8px;">🎁</div>
+    <h3 style="margin:0 0 8px;font-size:20px;color:#0a3d91;">Khoan đã, đừng rời đi!</h3>
+    <p style="margin:0 0 16px;font-size:14px;color:#1a2230;line-height:1.5;">Ưu đãi lắp mạng FPT tháng này sắp hết. Để lại số điện thoại — em gọi tư vấn &amp; báo giá ngay, không mất phí.</p>
+    <form id="exitForm" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="tel" id="exitPhone" placeholder="Số điện thoại của anh/chị" required inputmode="tel" style="padding:12px 14px;border:1.5px solid #e6eaf1;border-radius:10px;font-size:15px;">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><input type="text" id="exitWeb" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" style="background:#f37021;color:#fff;border:0;border-radius:999px;padding:12px;font-weight:700;font-size:15px;cursor:pointer;">Nhận ưu đãi ngay</button>
+    </form>
+    <div id="exitOk" style="display:none;margin-top:4px;font-size:14px;color:#0a3d91;font-weight:600;">✅ Đã nhận! Em gọi lại cho anh/chị ngay nhé.</div>
+    <p style="margin:12px 0 0;font-size:12px;color:#5b6472;text-align:center;">Hoặc gọi ngay <a href="tel:0988678194" style="color:#0a3d91;font-weight:700;">0988.678.194</a></p>
+  </div>
+</div>
+<script>
+(function(){
+  var shown=false;
+  try{ shown = sessionStorage.getItem('exitPopupShown') === '1'; }catch(e){}
+  var armed=false;
+  setTimeout(function(){ armed=true; }, 4000);
+  var pop=document.getElementById('exitPopup');
+  function openPop(){
+    if(shown || !armed || !pop) return;
+    pop.style.display='flex'; shown=true;
+    try{ sessionStorage.setItem('exitPopupShown','1'); }catch(e){}
+  }
+  function closePop(){ if(pop) pop.style.display='none'; }
+  document.addEventListener('mouseout', function(e){
+    if(!e.relatedTarget && !e.toElement && e.clientY <= 0) openPop();
+  });
+  try{
+    history.pushState({exitGuard:true}, '');
+    window.addEventListener('popstate', function(){
+      if(!shown && armed){ history.pushState({exitGuard:true}, ''); openPop(); }
+    });
+  }catch(e){}
+  var closeBtn=document.getElementById('exitClose'); if(closeBtn) closeBtn.addEventListener('click', closePop);
+  if(pop) pop.addEventListener('click', function(e){ if(e.target===pop) closePop(); });
+  var exitForm=document.getElementById('exitForm');
+  if(exitForm) exitForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(document.getElementById('exitWeb').value) return;
+    var phone=document.getElementById('exitPhone').value.replace(/[^0-9+]/g,'');
+    if(!/^(0|\+84)[0-9]{8,10}$/.test(phone)){ document.getElementById('exitPhone').focus(); return; }
+    var data=new URLSearchParams({ name:'(Khách rời trang)', phone:phone, address:'', email:'', plan:'', note:'Để lại SĐT ở popup rời trang (exit-intent)', page:location.href });
+    fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:data})
+      .then(function(){ if(window.gtag) gtag('event','generate_lead',{form:'exit_intent'}); if(window.fbq) fbq('track','Lead'); exitForm.style.display='none'; document.getElementById('exitOk').style.display='block'; })
+      .catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>
