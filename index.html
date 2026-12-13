@@ -18,26 +18,30 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://fpttaynguyen.com/og-cover.jpg">
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KN8Z1G78NE"></script>
+<!-- Google Analytics 4 + Facebook Pixel — chỉ chạy SAU khi khách đồng ý cookie (xem banner cuối trang) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-KN8Z1G78NE');
+  function _ganGA4(){
+    var s=document.createElement('script'); s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-KN8Z1G78NE';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments);};
+    gtag('js', new Date());
+    gtag('config', 'G-KN8Z1G78NE');
+  }
+  function _ganPixel(){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','820694725421888');
+    fbq('track','PageView');
+    var nsc=document.createElement('noscript');
+    nsc.innerHTML='<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=820694725421888&ev=PageView&noscript=1"/>';
+    document.body.appendChild(nsc);
+  }
 </script>
-<!-- Facebook Pixel -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','820694725421888');
-fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
- src="https://www.facebook.com/tr?id=820694725421888&ev=PageView&noscript=1"/></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f37021'/%3E%3Cpath d='M14 27a26 26 0 0 1 36 0M20 34a17 17 0 0 1 24 0M26 41a8 8 0 0 1 12 0' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='48' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -709,6 +713,38 @@ fbq('track','PageView');
       .then(function(){ if (window.gtag) gtag('event','generate_lead',{form:'fpt'}); if (window.fbq) fbq('track','Lead'); showResult(true, name); })
       .catch(function(){ showResult(false); });
   });
+</script>
+
+<!-- Thông báo Cookie -->
+<div id="cookieBar" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:999;background:#fff;border:1px solid #e6eaf1;border-radius:16px;box-shadow:0 12px 32px -12px rgba(10,61,145,.25);padding:18px 20px;max-width:680px;margin-inline:auto;font-family:inherit;">
+  <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#1a2230;">Website dùng cookie để đo lường truy cập (Google Analytics) và tối ưu quảng cáo (Facebook). Anh/chị đồng ý chứ?</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button id="cookieAccept" style="flex:1;min-width:120px;background:#0a3d91;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;">Đồng ý</button>
+    <button id="cookieReject" style="flex:1;min-width:120px;background:#f4f6fb;color:#1a2230;border:1px solid #e6eaf1;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;">Từ chối</button>
+  </div>
+</div>
+<button id="cookieSettingsLink" aria-label="Cài đặt cookie" style="display:none;position:fixed;left:16px;bottom:16px;z-index:998;background:#fff;border:1px solid #e6eaf1;border-radius:999px;padding:8px 14px;font-size:12px;color:#5b6472;cursor:pointer;">🍪 Cookie</button>
+<script>
+(function(){
+  var KEY='ipsCookieConsent';
+  var bar=document.getElementById('cookieBar');
+  var mini=document.getElementById('cookieSettingsLink');
+  function showMini(){ if(mini) mini.style.display='block'; }
+  function apply(choice){
+    try{ localStorage.setItem(KEY, choice); }catch(e){}
+    if(choice==='granted'){ if(window._ganGA4) _ganGA4(); if(window._ganPixel) _ganPixel(); }
+    if(bar) bar.style.display='none';
+    showMini();
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  if(saved==='granted'){ if(window._ganGA4) _ganGA4(); if(window._ganPixel) _ganPixel(); showMini(); }
+  else if(saved==='denied'){ showMini(); }
+  else if(bar){ bar.style.display='block'; }
+  var a=document.getElementById('cookieAccept'); if(a) a.addEventListener('click', function(){ apply('granted'); });
+  var r=document.getElementById('cookieReject'); if(r) r.addEventListener('click', function(){ apply('denied'); });
+  if(mini) mini.addEventListener('click', function(){ mini.style.display='none'; if(bar) bar.style.display='block'; });
+})();
 </script>
 </body>
 </html>
